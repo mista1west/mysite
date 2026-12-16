@@ -320,6 +320,29 @@
       margin-top: 1rem;
     }
 
+    /* --- Блок "Мои навыки" --- */
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .skill-tag {
+      padding: 0.3rem 0.85rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-2);
+      border: 1px solid var(--border);
+      transition: border-color 0.25s;
+    }
+
+    .card:hover .skill-tag {
+      border-color: var(--accent-2);
+    }
+
     /* --- Контакты --- */
     .contact-links {
       display: flex;
@@ -463,7 +486,7 @@
   <!-- ====== 1. ПЕРВЫЙ ЭКРАН ====== -->
   <header class="hero">
     <div class="hero-content">
-      <img src="photo.jpg" alt="Фото Игната Пахомова" class="hero-photo">
+      <img src="photo.jpg" alt="Аватар Игната" class="hero-photo">
       <p class="hero-greeting">Привет, меня зовут</p>
       <h1 class="hero-name">Пахомов Игнат</h1>
       <p class="hero-tagline">Начинающий AI-разработчик</p>
@@ -482,13 +505,75 @@
     <h2 class="section-title">Обо <span>мне</span></h2>
     <div class="about-box">
       <p>
-        Меня зовут Игнат, мне 17 лет. Я начинающий AI-разработчик. Сейчас я изучаю
-        основы веб-разработки и искусственного интеллекта.
+        Меня зовут Игнат, мне 17 лет. Я начинающий AI-разработчик и учусь на курсе AI Level UP.
+Мне нравится разбираться в новых технологиях и превращать идеи в работающие проекты. За семестр я прошёл путь от первой HTML-страницы до собственных приложений: сделал браузерную игру, трекер привычек, Telegram-бота с базой данных и сервис рекомендаций фильмов.
       </p>
       <p>
-        Мне нравится разбираться в новых технологиях и превращать идеи
-        в работающие проекты. Этот сайт — моя первая практическая работа.
+        Сейчас я изучаю веб-разработку (HTML, CSS, JavaScript), Python, работу с API и учусь использовать искусственный интеллект как помощника в программировании. Этот сайт начинался как моя первая практическая работа, а теперь стал портфолио, в котором собраны все мои проекты.
       </p>
+    </div>
+  </section>
+
+  <!-- ====== БЛОК "МОИ НАВЫКИ" ====== -->
+  <section id="skills" class="reveal">
+    <h2 class="section-title">Мои <span>навыки</span></h2>
+    <p class="section-subtitle">
+      Технологии и инструменты, которые я использовал в своих проектах за семестр.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="card-icon">🌐</span>
+        <h3>Веб-разработка</h3>
+        <p>Создаю сайты и браузерные игры, которые работают на компьютере и телефоне.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+          <span class="skill-tag">JavaScript</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">💾</span>
+        <h3>Хранение данных</h3>
+        <p>Сохраняю данные в браузере и в базе данных, чтобы они не терялись после закрытия.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">JSON</span>
+          <span class="skill-tag">localStorage</span>
+          <span class="skill-tag">SQLite</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">🐍</span>
+        <h3>Python и боты</h3>
+        <p>Пишу Telegram-ботов, которые принимают команды и работают с базой данных.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Telegram API</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">🔌</span>
+        <h3>Работа с API</h3>
+        <p>Получаю данные из внешних сервисов, обрабатываю их и показываю пользователю.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">REST API</span>
+          <span class="skill-tag">Обработка данных</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">🛠️</span>
+        <h3>Инструменты</h3>
+        <p>Храню код на GitHub, публикую сайты и использую AI как помощника в разработке.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">GitHub</span>
+          <span class="skill-tag">GitHub Pages</span>
+          <span class="skill-tag">AI Coding</span>
+        </div>
+      </div>
     </div>
   </section>
 
