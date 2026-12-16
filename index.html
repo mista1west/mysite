@@ -6,22 +6,17 @@
   <meta name="description" content="Персональный сайт Игната Пахомова — начинающего AI-разработчика. Сайты, игры и AI-приложения.">
   <title>Пахомов Игнат — AI-разработчик</title>
 
-  <!-- ============================================================
-       CSS — ВСЁ ОФОРМЛЕНИЕ ЗДЕСЬ, ВНУТРИ ТЕГА <style>
-       ============================================================ -->
   <style>
-    /* --- Переменные для светлой темы  --- */
+    /* --- Переменные для светлой темы --- */
     :root {
-      --bg: #f3f7f9;         
-      --card: #ffffff;       
-      --text: #0f172a;       
-      --text-muted: #475569; 
-      
-      --accent: #b91c1c;     
-      --accent-2: #0369a1;   
-      
+      --bg: #f3f7f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #b91c1c;
+      --accent-2: #0369a1;
       --border: rgba(15, 23, 42, 0.08);
-      --shadow: 0 8px 30px rgba(15, 23, 42, 0.06); 
+      --shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
     }
 
     /* --- Переменные для тёмной темы --- */
@@ -30,33 +25,26 @@
       --card: rgba(255, 255, 255, 0.05);
       --text: #ecfdf5;
       --text-muted: #9ca3af;
-      --accent: #34d399;     
-      --accent-2: #38bdf8;   
+      --accent: #34d399;
+      --accent-2: #38bdf8;
       --border: rgba(255, 255, 255, 0.1);
       --shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
     }
 
     /* --- Базовые стили --- */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
-      body {
+    body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
       transition: background 0.4s, color 0.4s;
-      touch-action: manipulation; 
+      touch-action: manipulation;
     }
 
-    /* --- Кнопка темы (фиксированная вверху справа) --- */
+    /* --- Кнопка темы --- */
     .theme-toggle {
       position: fixed;
       top: 1.2rem;
@@ -75,10 +63,7 @@
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
-
-    .theme-toggle:hover {
-      transform: rotate(20deg) scale(1.1);
-    }
+    .theme-toggle:hover { transform: rotate(20deg) scale(1.1); }
 
     /* --- Первый экран --- */
     .hero {
@@ -92,10 +77,7 @@
       position: relative;
       overflow: hidden;
     }
-
-    /* Светящиеся пятна на фоне */
-    .hero::before,
-    .hero::after {
+    .hero::before, .hero::after {
       content: '';
       position: absolute;
       border-radius: 50%;
@@ -103,29 +85,18 @@
       opacity: 0.35;
       z-index: 0;
     }
-
     .hero::before {
-      width: 350px;
-      height: 350px;
+      width: 350px; height: 350px;
       background: var(--accent);
-      top: -100px;
-      left: -100px;
+      top: -100px; left: -100px;
     }
-
     .hero::after {
-      width: 300px;
-      height: 300px;
+      width: 300px; height: 300px;
       background: var(--accent-2);
-      bottom: -80px;
-      right: -80px;
+      bottom: -80px; right: -80px;
     }
+    .hero-content { position: relative; z-index: 1; }
 
-    .hero-content {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* --- Фото на первом экране (объединенные стили) --- */
     .hero-photo {
       width: 200px;
       height: 200px;
@@ -136,15 +107,11 @@
       border: 4px solid var(--card);
       box-shadow: var(--shadow);
       animation: fadeUp 0.8s ease both;
-      cursor: pointer; /* Курсор-рука для пасхалки */
+      cursor: pointer;
       transition: transform 0.2s;
     }
-
     @media (max-width: 600px) {
-      .hero-photo {
-        width: 160px;
-        height: 160px;
-      }
+      .hero-photo { width: 160px; height: 160px; }
     }
 
     .hero-greeting {
@@ -155,7 +122,6 @@
       margin-bottom: 1rem;
       animation: fadeUp 0.8s ease forwards;
     }
-
     .hero-name {
       font-size: clamp(2.3rem, 8vw, 4.5rem);
       font-weight: 800;
@@ -167,7 +133,6 @@
       -webkit-text-fill-color: transparent;
       animation: fadeUp 0.8s ease 0.15s both;
     }
-
     .hero-tagline {
       font-size: clamp(1.1rem, 3vw, 1.5rem);
       font-weight: 600;
@@ -175,7 +140,6 @@
       margin-bottom: 1rem;
       animation: fadeUp 0.8s ease 0.3s both;
     }
-
     .hero-text {
       font-size: 1rem;
       color: var(--text-muted);
@@ -183,7 +147,6 @@
       margin: 0 auto 2.5rem;
       animation: fadeUp 0.8s ease 0.45s both;
     }
-
     .hero-buttons {
       display: flex;
       gap: 1rem;
@@ -204,24 +167,20 @@
       border: none;
       transition: transform 0.25s, box-shadow 0.25s;
     }
-
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
       box-shadow: 0 8px 25px rgba(108, 92, 231, 0.35);
     }
-
     .btn-primary:hover {
       transform: translateY(-3px);
       box-shadow: 0 12px 35px rgba(108, 92, 231, 0.5);
     }
-
     .btn-outline {
       background: transparent;
       color: var(--text);
       border: 2px solid var(--border);
     }
-
     .btn-outline:hover {
       border-color: var(--accent-2);
       color: var(--accent-2);
@@ -234,18 +193,13 @@
       max-width: 1000px;
       margin: 0 auto;
     }
-
     .section-title {
       font-size: clamp(1.6rem, 5vw, 2.2rem);
       font-weight: 700;
       margin-bottom: 1rem;
       text-align: center;
     }
-
-    .section-title span {
-      color: var(--accent-2);
-    }
-
+    .section-title span { color: var(--accent-2); }
     .section-subtitle {
       text-align: center;
       color: var(--text-muted);
@@ -259,12 +213,10 @@
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 1.5rem;
     }
-
     .cards:has(.card:only-child) {
       grid-template-columns: minmax(240px, 360px);
       justify-content: center;
     }
-
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -275,28 +227,18 @@
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
-
     .card:hover {
       transform: translateY(-6px);
       border-color: var(--accent-2);
       box-shadow: var(--shadow);
     }
-
     .card-icon {
       font-size: 2.6rem;
       margin-bottom: 0.8rem;
       display: block;
     }
-
-    .card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .card p {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .card p { font-size: 0.95rem; color: var(--text-muted); }
 
     /* --- Блок "Обо мне" --- */
     .about-box {
@@ -310,15 +252,8 @@
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
-
-    .about-box p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-    }
-
-    .about-box p + p {
-      margin-top: 1rem;
-    }
+    .about-box p { color: var(--text-muted); font-size: 1.05rem; }
+    .about-box p + p { margin-top: 1rem; }
 
     /* --- Блок "Мои навыки" --- */
     .skill-tags {
@@ -328,7 +263,6 @@
       gap: 0.5rem;
       margin-top: 1rem;
     }
-
     .skill-tag {
       padding: 0.3rem 0.85rem;
       border-radius: 50px;
@@ -338,10 +272,7 @@
       border: 1px solid var(--border);
       transition: border-color 0.25s;
     }
-
-    .card:hover .skill-tag {
-      border-color: var(--accent-2);
-    }
+    .card:hover .skill-tag { border-color: var(--accent-2); }
 
     /* --- Контакты --- */
     .contact-links {
@@ -353,27 +284,15 @@
 
     /* --- Анимация появления --- */
     @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-
-    /* Плавное появление секций при прокрутке */
     .reveal {
       opacity: 0;
       transform: translateY(40px);
       transition: opacity 0.7s ease, transform 0.7s ease;
     }
-
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.active { opacity: 1; transform: translateY(0); }
 
     /* --- Подвал --- */
     footer {
@@ -386,33 +305,11 @@
 
     /* --- Адаптив для телефона --- */
     @media (max-width: 600px) {
-      section {
-        padding: 3.5rem 1.2rem;
-      }
-
-      .hero-buttons {
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
-      }
-
-      .btn {
-        width: 100%;
-        max-width: 300px;
-        text-align: center;
-      }
-
-      .theme-toggle {
-        width: 44px;
-        height: 44px;
-        font-size: 1.2rem;
-        top: 1rem;
-        right: 1rem;
-      }
-
-      .about-box {
-        padding: 1.8rem 1.4rem;
-      }
+      section { padding: 3.5rem 1.2rem; }
+      .hero-buttons { flex-direction: column; align-items: center; width: 100%; }
+      .btn { width: 100%; max-width: 300px; text-align: center; }
+      .theme-toggle { width: 44px; height: 44px; font-size: 1.2rem; top: 1rem; right: 1rem; }
+      .about-box { padding: 1.8rem 1.4rem; }
     }
 
     /* --- Стили для пасхалки --- */
@@ -420,20 +317,14 @@
       display: none;
       position: fixed;
       z-index: 1000;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
       background-color: rgba(0, 0, 0, 0.6);
       backdrop-filter: blur(5px);
       align-items: center;
       justify-content: center;
     }
-
-    .modal.show {
-      display: flex;
-    }
-
+    .modal.show { display: flex; }
     .modal-content {
       background: var(--card);
       color: var(--text);
@@ -447,43 +338,153 @@
       box-shadow: var(--shadow);
       animation: fadeUp 0.4s ease forwards;
     }
-
-    .modal-content h2 {
-      margin-bottom: 1rem;
-      color: var(--accent-2);
-    }
-
+    .modal-content h2 { margin-bottom: 1rem; color: var(--accent-2); }
     .close-btn {
       position: absolute;
-      top: 10px;
-      right: 20px;
+      top: 10px; right: 20px;
       font-size: 1.8rem;
       font-weight: bold;
       cursor: pointer;
       color: var(--text-muted);
       transition: color 0.2s;
     }
+    .close-btn:hover { color: var(--accent); }
 
-    .close-btn:hover {
-      color: var(--accent);
+    /* ===== СЕКЦИЯ ПРОЕКТОВ (PRO) ===== */
+    .projects-filter {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .filter-btn {
+      padding: 0.5rem 1.1rem;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover {
+      border-color: var(--accent-2);
+      color: var(--accent-2);
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-2);
+      box-shadow: var(--shadow);
+    }
+    .project-card.hidden { display: none; }
+
+    .project-image {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .project-body {
+      padding: 1.4rem 1.4rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      flex: 1;
+    }
+    .project-body h3 { font-size: 1.2rem; margin: 0; }
+    .project-body p { font-size: 0.95rem; color: var(--text-muted); margin: 0; }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.2rem 0;
+    }
+    .project-tags span {
+      padding: 0.25rem 0.7rem;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-2);
+      border: 1px solid var(--border);
+    }
+
+    .project-meta { font-size: 0.88rem !important; }
+
+    .project-links {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: auto;
+      padding-top: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .project-links a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--accent-2);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .project-links a:hover { border-color: var(--accent-2); }
+    .project-links a.disabled {
+      color: var(--text-muted);
+      cursor: default;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-image { aspect-ratio: 16 / 9; }
     }
   </style>
 </head>
 
 <body>
-  <!-- Пасхалка: всплывающее окно -->
+  <!-- Пасхалка -->
   <div id="easterEggModal" class="modal">
     <div class="modal-content">
       <span class="close-btn" id="closeModal">&times;</span>
       <h2>🎉 Пасхалка найдена!</h2>
-      <p>Вы нашли секретную кнопку.    В награду — мой респект.😎</p>
+      <p>Вы нашли секретную кнопку. В награду — мой респект.😎</p>
     </div>
   </div>
 
-  <!-- Кнопка переключения темы -->
+  <!-- Кнопка темы -->
   <button class="theme-toggle" id="themeToggle" title="Переключить тему" aria-label="Переключить тему">🌙</button>
 
-  <!-- ====== 1. ПЕРВЫЙ ЭКРАН ====== -->
+  <!-- ====== ПЕРВЫЙ ЭКРАН ====== -->
   <header class="hero">
     <div class="hero-content">
       <img src="photo.jpg" alt="Аватар Игната" class="hero-photo">
@@ -500,13 +501,13 @@
     </div>
   </header>
 
-  <!-- ====== 5. БЛОК "ОБО МНЕ" ====== -->
+  <!-- ====== ОБО МНЕ ====== -->
   <section id="about" class="reveal">
     <h2 class="section-title">Обо <span>мне</span></h2>
     <div class="about-box">
       <p>
         Меня зовут Игнат, мне 17 лет. Я начинающий AI-разработчик и учусь на курсе AI Level UP.
-Мне нравится разбираться в новых технологиях и превращать идеи в работающие проекты. За семестр я прошёл путь от первой HTML-страницы до собственных приложений: сделал браузерную игру, трекер привычек, Telegram-бота с базой данных и сервис рекомендаций фильмов.
+        Мне нравится разбираться в новых технологиях и превращать идеи в работающие проекты. За семестр я прошёл путь от первой HTML-страницы до собственных приложений: сделал браузерную игру, трекер привычек, Telegram-бота с базой данных и сервис рекомендаций фильмов.
       </p>
       <p>
         Сейчас я изучаю веб-разработку (HTML, CSS, JavaScript), Python, работу с API и учусь использовать искусственный интеллект как помощника в программировании. Этот сайт начинался как моя первая практическая работа, а теперь стал портфолио, в котором собраны все мои проекты.
@@ -514,7 +515,7 @@
     </div>
   </section>
 
-  <!-- ====== БЛОК "МОИ НАВЫКИ" ====== -->
+  <!-- ====== НАВЫКИ ====== -->
   <section id="skills" class="reveal">
     <h2 class="section-title">Мои <span>навыки</span></h2>
     <p class="section-subtitle">
@@ -532,7 +533,6 @@
           <span class="skill-tag">JavaScript</span>
         </div>
       </div>
-
       <div class="card">
         <span class="card-icon">💾</span>
         <h3>Хранение данных</h3>
@@ -543,7 +543,6 @@
           <span class="skill-tag">SQLite</span>
         </div>
       </div>
-
       <div class="card">
         <span class="card-icon">🐍</span>
         <h3>Python и боты</h3>
@@ -553,7 +552,6 @@
           <span class="skill-tag">Telegram API</span>
         </div>
       </div>
-
       <div class="card">
         <span class="card-icon">🔌</span>
         <h3>Работа с API</h3>
@@ -563,7 +561,6 @@
           <span class="skill-tag">Обработка данных</span>
         </div>
       </div>
-
       <div class="card">
         <span class="card-icon">🛠️</span>
         <h3>Инструменты</h3>
@@ -577,14 +574,12 @@
     </div>
   </section>
 
-  <!-- ====== 6. БЛОК "ЧТО Я ХОЧУ НАУЧИТЬСЯ СОЗДАВАТЬ" ====== -->
+  <!-- ====== ЦЕЛИ ====== -->
   <section id="goals" class="reveal">
     <h2 class="section-title">Что я хочу <span>научиться создавать</span></h2>
     <p class="section-subtitle">
       Вот три направления, в которых я хочу развиваться.
     </p>
-
-    <!-- 7. ТРИ КАРТОЧКИ -->
     <div class="cards">
       <div class="card">
         <span class="card-icon">🌐</span>
@@ -604,26 +599,126 @@
     </div>
   </section>
 
-  <!-- ====== 8. БЛОК "МОИ ПРОЕКТЫ" ====== -->
+  <!-- ====== ПРОЕКТЫ (5 карточек + фильтр) ====== -->
   <section id="projects" class="reveal">
     <h2 class="section-title">Мои <span>проекты</span></h2>
     <p class="section-subtitle">
-      Пока здесь только один проект, но это только начало!
+      Пять проектов, которые я сделал за семестр. Каждый — с описанием, технологиями и тем, чему я научился.
     </p>
 
-    <div class="cards">
-      <div class="card">
-        <span class="card-icon">🚀</span>
-        <h3>Мой первый сайт</h3>
-        <p>
-          Персональный одностраничный сайт, созданный с нуля на HTML, CSS
-          и JavaScript.
-        </p>
-      </div>
+    <div class="projects-filter" id="projectsFilter">
+      <button class="filter-btn active" data-filter="all">Все</button>
+      <button class="filter-btn" data-filter="web">Веб</button>
+      <button class="filter-btn" data-filter="game">Игры</button>
+      <button class="filter-btn" data-filter="bot">Боты</button>
+      <button class="filter-btn" data-filter="python">Python</button>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+
+      <!-- 01. Первый сайт -->
+      <article class="project-card" data-category="web">
+        <div class="project-image">
+          <img src="images/first-site.png" alt="Скриншот первого сайта">
+        </div>
+        <div class="project-body">
+          <h3>Мой первый сайт</h3>
+          <p>Персональный одностраничный сайт, с которого началось моё портфолио. Содержит главный экран, блок «Обо мне», навыки, проекты и контакты.</p>
+          <div class="project-tags">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+          </div>
+          <p class="project-meta"><strong>Чему научился:</strong> вёрстке, адаптиву, работе с DOM и localStorage.</p>
+          <p class="project-meta"><strong>Личный вклад:</strong> переключатель темы, анимации появления, пасхалка по клику на фото.</p>
+          <div class="project-links">
+            <a href="https://mista1west.github.io/" target="_blank" rel="noopener">Демо</a>
+            <a href="https://github.com/mista1west" target="_blank" rel="noopener">Код</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02. Snake -->
+      <article class="project-card" data-category="game">
+        <div class="project-image">
+          <img src="images/snake.png" alt="Скриншот игры Snake">
+        </div>
+        <div class="project-body">
+          <h3>Snake</h3>
+          <p>Браузерная игра «Змейка» на canvas. Два уровня — «Классика» и «Лабиринт», бонусная ягода, рекорды в localStorage.</p>
+          <div class="project-tags">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Canvas</span>
+          </div>
+          <p class="project-meta"><strong>Чему научился:</strong> игровому циклу, обработке клавиатуры и свайпов, работе с canvas.</p>
+          <p class="project-meta"><strong>Личный вклад:</strong> мобильное управление (D-pad + свайпы), адаптация поля под экран, уровни и бонусы.</p>
+          <div class="project-links">
+            <a href="https://mista1west.github.io/snake/" target="_blank" rel="noopener">Демо</a>
+            <a href="https://github.com/mista1west/snake" target="_blank" rel="noopener">Код</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03. Habit RPG -->
+      <article class="project-card" data-category="web">
+        <div class="project-image">
+          <img src="images/habit-rpg.png" alt="Скриншот Habit RPG">
+        </div>
+        <div class="project-body">
+          <h3>Habit RPG — SkillUp</h3>
+          <p>Трекер привычек с элементами RPG: за выполнение начисляется XP, растёт уровень. Данные сохраняются в localStorage с валидацией и бэкапом.</p>
+          <div class="project-tags">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>localStorage</span>
+          </div>
+          <p class="project-meta"><strong>Чему научился:</strong> работе с JSON, обработке ошибок, валидации данных.</p>
+          <p class="project-meta"><strong>Личный вклад:</strong> защита от повреждённого JSON (habits_backup), восстановление XP из списка привычек.</p>
+          <div class="project-links">
+            <a href="https://mista1west.github.io/habit.rpg/" target="_blank" rel="noopener">Демо</a>
+            <a href="https://github.com/mista1west/habit.rpg" target="_blank" rel="noopener">Код</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04. Telegram Smart Tasks -->
+      <article class="project-card" data-category="bot">
+        <div class="project-image">
+          <img src="images/telegram-tasks.png" alt="Скриншот Telegram-бота">
+        </div>
+        <div class="project-body">
+          <h3>Telegram Smart Tasks</h3>
+          <p>Telegram-бот для управления привычками и задачами. Данные хранятся в Google Sheets, команды принимаются через webhook.</p>
+          <div class="project-tags">
+            <span>Google Apps Script</span><span>Telegram Bot API</span><span>Google Sheets</span><span>HTML</span>
+          </div>
+          <p class="project-meta"><strong>Чему научился:</strong> работе с webhook, CRUD-операциям, деплою и отладке.</p>
+          <p class="project-meta"><strong>Личный вклад:</strong> реализация addHabit, настройка webhook, отладка ошибки 302 Found.</p>
+          <div class="project-links">
+            <a href="https://t.me/IgnatSmartTrackerBot" target="_blank" rel="noopener">Бот в Telegram</a>
+            <a href="#" class="disabled">Код по запросу</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05. MovieMatch -->
+      <article class="project-card" data-category="python">
+        <div class="project-image">
+          <img src="images/moviematch.png" alt="Скриншот MovieMatch">
+        </div>
+        <div class="project-body">
+          <h3>MovieMatch</h3>
+          <p>Веб-приложение для подбора фильмов. Использует внешние API для получения данных и рекомендаций.</p>
+          <div class="project-tags">
+            <span>Python</span><span>Flask</span><span>REST API</span>
+          </div>
+          <p class="project-meta"><strong>Чему научился:</strong> работе с внешними API, настройке виртуального окружения, .env и .gitignore.</p>
+          <p class="project-meta"><strong>Личный вклад:</strong> настройка проекта с нуля, подключение API, обработка данных.</p>
+          <div class="project-links">
+            <a href="#" class="disabled">Код по запросу</a>
+          </div>
+        </div>
+      </article>
+
     </div>
   </section>
 
-  <!-- ====== 9. БЛОК КОНТАКТОВ ====== -->
+  <!-- ====== КОНТАКТЫ ====== -->
   <section id="contacts" class="reveal">
     <h2 class="section-title">Мои <span>контакты</span></h2>
     <p class="section-subtitle">
@@ -636,16 +731,12 @@
     </div>
   </section>
 
-  <!-- Подвал -->
   <footer>
     © <span id="year"></span> mista0west.👀
   </footer>
 
-  <!-- ============================================================
-       JAVASCRIPT — ВСЯ ЛОГИКА ЗДЕСЬ, ВНУТРИ ТЕГА <script>
-       ============================================================ -->
   <script>
-    // --- 11. ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ ---
+    // --- ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ ---
     const themeToggle = document.getElementById('themeToggle');
 
     function applyTheme(isDark) {
@@ -657,7 +748,6 @@
       );
     }
 
-    // Восстанавливаем сохранённую тему
     applyTheme(localStorage.getItem('theme') === 'dark');
 
     themeToggle.addEventListener('click', function () {
@@ -666,7 +756,7 @@
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
     });
 
-    // --- ПЛАВНОЕ ПОЯВЛЕНИЕ СЕКЦИЙ ПРИ ПРОКРУТКЕ ---
+    // --- ПЛАВНОЕ ПОЯВЛЕНИЕ СЕКЦИЙ ---
     const revealElements = document.querySelectorAll('.reveal');
 
     function checkReveal() {
@@ -695,10 +785,9 @@
     if (photo) {
       photo.addEventListener('click', function () {
         clickCount++;
-        
         if (clickCount === 5) {
           modal.classList.add('show');
-          clickCount = 0; // Сбрасываем счетчик
+          clickCount = 0;
         }
       });
     }
@@ -712,7 +801,26 @@
         modal.classList.remove('show');
       }
     });
-  </script>
 
+    // --- ФИЛЬТРАЦИЯ ПРОЕКТОВ (PRO) ---
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
 </body>
 </html>
