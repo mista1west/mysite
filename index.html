@@ -404,7 +404,6 @@
 
     .project-image {
       width: 100%;
-      aspect-ratio: 16 / 10;
       overflow: hidden;
       background: var(--bg);
     }
@@ -413,6 +412,24 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    /* Один скриншот — стандартный пропорциональный блок */
+    .project-image:not(.project-image--double) {
+      aspect-ratio: 16 / 10;
+    }
+
+    /* Два скриншота рядом (для Telegram) */
+    .project-image--double {
+      display: flex;
+      gap: 4px;
+      aspect-ratio: 16 / 10;
+    }
+    .project-image--double img {
+      flex: 1 1 50%;
+      width: 50%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .project-body {
@@ -466,7 +483,6 @@
 
     @media (max-width: 600px) {
       .projects-grid { grid-template-columns: 1fr; }
-      .project-image { aspect-ratio: 16 / 9; }
     }
   </style>
 </head>
@@ -676,19 +692,20 @@
         </div>
       </article>
 
-      <!-- 04. Telegram Smart Tasks -->
+      <!-- 04. Telegram Smart Tasks — два скриншота (бот + веб-версия) -->
       <article class="project-card" data-category="bot">
-        <div class="project-image">
+        <div class="project-image project-image--double">
           <img src="images/telegram-tasks.png" alt="Скриншот Telegram-бота">
+          <img src="images/telegram-tasks-web.png" alt="Скриншот веб-версии Telegram Smart Tasks">
         </div>
         <div class="project-body">
           <h3>Telegram Smart Tasks</h3>
-          <p>Telegram-бот для управления привычками и задачами. Данные хранятся в Google Sheets, команды принимаются через webhook.</p>
+          <p>Telegram-бот для управления привычками и задачами. Данные хранятся в Google Sheets, команды принимаются через webhook. Есть веб-интерфейс для просмотра списка.</p>
           <div class="project-tags">
             <span>Google Apps Script</span><span>Telegram Bot API</span><span>Google Sheets</span><span>HTML</span>
           </div>
           <p class="project-meta"><strong>Чему научился:</strong> работе с webhook, CRUD-операциям, деплою и отладке.</p>
-          <p class="project-meta"><strong>Личный вклад:</strong> реализация addHabit, настройка webhook, отладка ошибки 302 Found.</p>
+          <p class="project-meta"><strong>Личный вклад:</strong> реализация addHabit, настройка webhook, отладка ошибки 302 Found, веб-интерфейс.</p>
           <div class="project-links">
             <a href="https://t.me/IgnatSmartTrackerBot" target="_blank" rel="noopener">Бот в Telegram</a>
             <a href="#" class="disabled">Код по запросу</a>
